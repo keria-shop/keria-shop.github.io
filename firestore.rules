@@ -14,11 +14,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(allowed)
         && request.resource.data[request.resource.data.keys()[0]] == 1;
     }
-    function plusOne(allowed) {
+    // Each listed field either stays the same or grows by exactly 1 (and only one field may change).
+    function same1(f) {
+      return request.resource.data.get(f, 0) == resource.data.get(f, 0)
+        || request.resource.data.get(f, 0) == resource.data.get(f, 0) + 1;
+    }
+    function oneChange(allowed) {
       let ch = request.resource.data.diff(resource.data).affectedKeys();
-      let k = ch.toList()[0];
-      return ch.size() == 1 && ch.hasOnly(allowed)
-        && request.resource.data[k] == resource.data.get(k, 0) + 1;
+      return ch.size() == 1 && ch.hasOnly(allowed);
     }
 
     // ---- admins (read own entry only so the admin page can check itself) ----
@@ -66,13 +69,14 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if day.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}')
         && newCounter(['v', 'c', 'o', 'pv_ear', 'pv_hand', 'pv_cover', 'pv_bundle']);
-      allow update: if plusOne(['v', 'c', 'o', 'pv_ear', 'pv_hand', 'pv_cover', 'pv_bundle']);
+      allow update: if oneChange(['v', 'c', 'o', 'pv_ear', 'pv_hand', 'pv_cover', 'pv_bundle'])
+        && same1('v') && same1('c') && same1('o') && same1('pv_ear') && same1('pv_hand') && same1('pv_cover') && same1('pv_bundle');
       allow delete: if isAdmin();
     }
     match /sstats/{key} {
       allow read: if isAdmin();
       allow create: if key.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9_-]{1,30}') && newCounter(['v', 'o']);
-      allow update: if plusOne(['v', 'o']);
+      allow update: if oneChange(['v', 'o']) && same1('v') && same1('o');
       allow delete: if isAdmin();
     }
 
