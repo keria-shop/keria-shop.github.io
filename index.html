@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatPeak — ზამთრის სითბო</title>
+<meta name="description" content="ყურსათბური ჩაფხუტისთვის, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. მიტანა თბილისში დღესვე.">
+<link rel="icon" href="logo.svg">
+<style>
+  :root{--navy:#0f2742;--ice:#eaf4ff;--fire:#ff5a1f;--amber:#ffb02e;--text:#1c2733;--muted:#5d6b7a}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:auto;padding:0 20px}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e6edf4;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  header img{height:42px}
+  nav a{margin-left:20px;text-decoration:none;font-weight:600}
+  .btn{display:inline-block;background:var(--fire);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
+  .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  .hero{background:linear-gradient(160deg,var(--navy),#1d4a78);color:#fff;padding:80px 0}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;max-width:640px}
+  .hero p{margin:16px 0 28px;max-width:560px;color:#cfe8ff;font-size:18px}
+  .hero .btn.ghost{color:#fff;border-color:#fff;margin-left:10px}
+  section{padding:64px 0}
+  h2{font-size:30px;margin-bottom:24px;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{border:1px solid #e6edf4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card .img{height:200px;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:72px}
+  .card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:19px;color:var(--navy)}
+  .card ul{padding-left:18px;color:var(--muted);font-size:14px;flex:1}
+  .price{font-size:26px;font-weight:800;color:var(--fire)}
+  .price small{font-size:14px;color:var(--muted);font-weight:600}
+  .bundle{background:var(--ice);border-radius:22px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  .bundle s{color:var(--muted)}
+  .why{background:#fafcff}
+  .why .item{padding:20px;border-radius:16px;background:#fff;border:1px solid #e6edf4}
+  .why b{display:block;font-size:17px;color:var(--navy);margin:6px 0}
+  #cart{border:2px solid var(--navy);border-radius:18px;padding:22px;max-width:560px}
+  #cart label{display:block;font-weight:600;margin-top:12px}
+  #cart input,#cart select,#cart textarea{width:100%;padding:10px;border:1px solid #c9d6e3;border-radius:10px;font:inherit;margin-top:4px}
+  #lines div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e0e7ef}
+  #total{font-size:22px;font-weight:800;margin:12px 0}
+  details{border-bottom:1px solid #e6edf4;padding:14px 0}
+  summary{font-weight:700;cursor:pointer}
+  footer{background:var(--navy);color:#cfe8ff;padding:36px 0;font-size:14px}
+  .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:50px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0003}
+  @media(max-width:640px){nav{display:none}.hero .btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#"><img src="logo.svg" alt="HeatPeak"></a>
+  <nav><a href="#products">პროდუქტები</a><a href="#bundle">ნაკრები</a><a href="#faq">კითხვები</a><a href="#order">შეკვეთა</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>ზამთარი ცივია. შენ — არა.</h1>
+  <p>ყურსათბური ჩაფხუტის ქვეშ, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. მიტანა თბილისში დღესვე, გადახდა მიღებისას.</p>
+  <a class="btn" href="#products">ნახე პროდუქტები</a><a class="btn ghost" href="#bundle">ზამთრის ნაკრები −25%</a>
+</div></section>
+
+<section id="products"><div class="wrap">
+  <h2>პროდუქტები</h2>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="bundle"><div class="wrap">
+  <div class="bundle">
+    <div>
+      <h2 style="margin-bottom:8px">ზამთრის ნაკრები</h2>
+      <p>სამივე პროდუქტი ერთად — სათხილამუროდ, სამსახურისთვის ან საჩუქრად.</p>
+      <p class="price">99 ₾ <s id="bundleOld"></s></p>
+    </div>
+    <button class="btn" onclick="add('bundle')">კალათაში დამატება</button>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2>რატომ HeatPeak?</h2>
+  <div class="grid">
+    <div class="item">🚚<b>მიტანა დღესვე</b>თბილისში 24 საათში, რეგიონებში 1–3 დღეში.</div>
+    <div class="item">💵<b>გადახდა მიღებისას</b>ნაღდით ან ბარათით, კურიერთან.</div>
+    <div class="item">↩️<b>14 დღიანი დაბრუნება</b>არ მოგეწონა? დაგიბრუნებთ თანხას.</div>
+    <div class="item">💬<b>ქართულად, WhatsApp-ით</b>გვიპასუხებთ წუთებში.</div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <h2>შეკვეთა</h2>
+  <div id="cart">
+    <div id="lines"><p style="color:var(--muted)">კალათა ცარიელია.</p></div>
+    <div id="total"></div>
+    <label>სახელი<input id="name" autocomplete="name"></label>
+    <label>ტელეფონი<input id="phone" type="tel" placeholder="5XX XX XX XX" autocomplete="tel"></label>
+    <label>ქალაქი<select id="city"><option>თბილისი</option><option>ბათუმი</option><option>ქუთაისი</option><option>რუსთავი</option><option>სხვა</option></select></label>
+    <label>მისამართი<textarea id="addr" rows="2"></textarea></label>
+    <p style="margin-top:16px"><button class="btn" onclick="checkout()">შეკვეთა WhatsApp-ით</button></p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>ხშირი კითხვები</h2>
+  <details><summary>ყურსათბური ჩაფხუტის ქვეშ ეტევა?</summary><p>კი, თხელი და ელასტიურია — სათხილამურო, მოტო და ველო ჩაფხუტებთან.</p></details>
+  <details><summary>რამდენ ხანს ათბობს ხელის გამათბობელი?</summary><p>ერთი დატენვით 6–10 საათი (რეჟიმის მიხედვით). ტელეფონსაც დატენის.</p></details>
+  <details><summary>თოვლის საფარი ყველა მანქანას ერგება?</summary><p>უნივერსალური ზომაა სედანებისა და ჯიპებისთვის, მაგნიტებით და კარებში ჩასამაგრებელი ფრთებით.</p></details>
+  <details><summary>რა ღირს მიტანა?</summary><p>თბილისში 5 ₾, რეგიონებში 8–10 ₾. ნაკრებზე მიტანა უფასოა.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p>© <span id="yr"></span> HeatPeak — ზამთრის სითბო · ტელ: <span class="phone"></span></p>
+</div></footer>
+
+<a class="wa" id="waFloat" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+// ===== CONFIG: edit these =====
+const WHATSAPP = '995500000000';          // TODO: real number, digits only
+const PRODUCTS = [
+  {id:'ear',   emoji:'🎧', name:'ყურსათბური ჩაფხუტის ქვეშ', price:22, note:'2 ცალი — 39 ₾',
+   points:['თხელი, ეტევა ჩაფხუტის ქვეშ','ფლისის შიგთავსი, ქარგამძლე','თხილამური, სნოუბორდი, მოტო, კურიერი']},
+  {id:'hand',  emoji:'🔥', name:'დასატენი ხელის გამათბობელი + პაუერბანკი', price:65, note:'',
+   points:['3 რეჟიმი, 45–55°C','6–10 სთ ერთი დატენვით','ტელეფონს დატენის შუქის გათიშვისას']},
+  {id:'cover', emoji:'🚗', name:'საქარე მინის თოვლის საფარი', price:45, note:'',
+   points:['აღარ გაფხეკ ყინულს დილით','მაგნიტები + კარში ჩასამაგრებელი','სარკეების საფარებით']},
+];
+const BUNDLE = {id:'bundle', name:'ზამთრის ნაკრები (3 პროდუქტი)', price:99};
+// ==============================
+
+const cart = {};
+const all = [...PRODUCTS, BUNDLE];
+const find = id => all.find(p => p.id === id);
+const fmt = n => n + ' ₾';
+
+document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
+  <div class="card">
+    <div class="img">${p.emoji}</div><!-- TODO: <img src="img/${p.id}.jpg"> -->
+    <div class="body">
+      <h3>${p.name}</h3>
+      <ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="price">${fmt(p.price)} ${p.note ? `<small>${p.note}</small>` : ''}</div>
+      <button class="btn" onclick="add('${p.id}')">კალათაში</button>
+    </div>
+  </div>`).join('');
+document.getElementById('bundleOld').textContent = fmt(PRODUCTS.reduce((s, p) => s + p.price, 0));
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.querySelector('.phone').textContent = '+' + WHATSAPP;
+document.getElementById('waFloat').href = 'https://wa.me/' + WHATSAPP;
+
+function lineTotal(id, q) {
+  if (id === 'ear') return Math.floor(q / 2) * 39 + (q % 2) * 22; // 2 for 39
+  return find(id).price * q;
+}
+function add(id) { cart[id] = (cart[id] || 0) + 1; render(); location.hash = 'order'; }
+function setQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; render(); }
+function total() { return Object.entries(cart).reduce((s, [id, q]) => s + lineTotal(id, q), 0); }
+function render() {
+  const ids = Object.keys(cart), el = document.getElementById('lines');
+  el.innerHTML = ids.length ? ids.map(id => `<div><span>${find(id).name} × ${cart[id]}</span>
+    <span><button onclick="setQty('${id}',-1)">−</button> <button onclick="setQty('${id}',1)">+</button> ${fmt(lineTotal(id, cart[id]))}</span></div>`).join('')
+    : '<p style="color:var(--muted)">კალათა ცარიელია.</p>';
+  document.getElementById('total').textContent = ids.length ? 'სულ: ' + fmt(total()) + (cart.bundle ? ' · მიტანა უფასოა' : '') : '';
+}
+function checkout() {
+  const v = id => document.getElementById(id).value.trim();
+  if (!Object.keys(cart).length) return alert('კალათა ცარიელია');
+  if (!v('name') || !v('phone') || !v('addr')) return alert('შეავსეთ სახელი, ტელეფონი და მისამართი');
+  const msg = ['ახალი შეკვეთა — HeatPeak',
+    ...Object.entries(cart).map(([id, q]) => `• ${find(id).name} × ${q} = ${fmt(lineTotal(id, q))}`),
+    'სულ: ' + fmt(total()), '', 'სახელი: ' + v('name'), 'ტელ: ' + v('phone'), 'ქალაქი: ' + v('city'), 'მისამართი: ' + v('addr')].join('\n');
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+</body>
+</html>
