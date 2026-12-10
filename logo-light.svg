@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" role="img" aria-label="Keria">
+  <defs>
+    <linearGradient id="f" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb02e"/>
+    </linearGradient>
+  </defs>
+  <!-- icon: snowy mountain peak with a flame rising behind it -->
+  <rect x="2" y="2" width="96" height="96" rx="24" fill="#0f2742" stroke="#ffffff55" stroke-width="2"/>
+  <path d="M50 14c9 10 15 17 15 27a15 15 0 0 1-30 0c0-7 4-11 8-15 0 5 2 8 5 9-1-8 0-14 2-21z" fill="url(#f)"/>
+  <path d="M12 84 L40 44 L52 60 L62 48 L88 84 Z" fill="#cfe8ff"/>
+  <path d="M40 44 L49 57 L44 54 L38 60 L33 54 Z" fill="#fff"/>
+  <path d="M62 48 L70 59 L65 57 L60 62 L56 56 Z" fill="#fff"/>
+  <!-- wordmark -->
+  <text x="116" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" fill="#ffffff">Keri<tspan fill="#ff5a1f">a</tspan></text>
+  <text x="118" y="89" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#cfe8ff" letter-spacing="3">ზამთრის სითბო</text>
+</svg>

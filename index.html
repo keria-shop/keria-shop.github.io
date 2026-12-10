@@ -18,8 +18,9 @@
   header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
   header.solid{background:#ffffffee;backdrop-filter:blur(10px);box-shadow:0 2px 20px #0f274214}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
-  header img{height:44px;transition:filter .3s}
-  header:not(.solid) img{filter:brightness(0) invert(1)}
+  header img{height:44px}
+  header .lg-dark,header.solid .lg-light{display:none}
+  header.solid .lg-dark{display:block}
   nav a{margin-left:22px;text-decoration:none;font-weight:600;color:#fff;position:relative;transition:color .3s}
   header.solid nav a{color:var(--navy)}
   nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--fire);transition:width .25s}
@@ -126,7 +127,7 @@
   .faq details p{color:var(--muted);margin-top:10px;animation:up .3s}
 
   footer{background:var(--navy);color:#9fb6cf;padding:40px 0;font-size:14px}
-  footer img{height:38px;filter:brightness(0) invert(1);margin-bottom:10px}
+  footer img{height:38px;margin-bottom:10px}
 
   /* floating cart + toast */
   .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--amber));display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 26px #ff5a1f66;transition:transform .2s}
@@ -145,7 +146,7 @@
 <body>
 
 <header id="hdr"><div class="wrap">
-  <a href="#"><img src="logo.svg" alt="Keria"></a>
+  <a href="#"><img class="lg-light" src="logo-light.svg" alt="Keria"><img class="lg-dark" src="logo.svg" alt="Keria"></a>
   <nav><a href="#products">პროდუქტები</a><a href="#bundle">ნაკრები</a><a href="#how">როგორ მუშაობს</a><a href="#faq">კითხვები</a><a href="#order">შეკვეთა</a></nav>
 </div></header>
 
@@ -242,7 +243,7 @@
 </div></section>
 
 <footer><div class="wrap">
-  <img src="logo.svg" alt="Keria">
+  <img src="logo-light.svg" alt="Keria">
   <p>© <span id="yr"></span> Keria — ზამთრის სითბო · <span class="phone"></span> · ფოტოები: Pexels</p>
 </div></footer>
 
