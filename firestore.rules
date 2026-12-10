@@ -1,0 +1,82 @@
+rules_version = '2';
+// Keria: paste this whole file into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    // An admin is anyone with a document admins/<their UID> (create it by hand in the console).
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // Counters: a visitor may only add +1 to ONE allowed field per write.
+    function newCounter(allowed) {
+      return request.resource.data.size() == 1
+        && request.resource.data.keys().hasOnly(allowed)
+        && request.resource.data[request.resource.data.keys()[0]] == 1;
+    }
+    function plusOne(allowed) {
+      let ch = request.resource.data.diff(resource.data).affectedKeys();
+      let k = ch.toList()[0];
+      return ch.size() == 1 && ch.hasOnly(allowed)
+        && request.resource.data[k] == resource.data.get(k, 0) + 1;
+    }
+
+    // ---- admins (read own entry only so the admin page can check itself) ----
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // ---- customer profiles ----
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'createdAt'])
+        && str(request.resource.data.name, 1, 80)
+        && str(request.resource.data.phone, 0, 20);
+      allow delete: if false;
+    }
+
+    // ---- orders (guests and registered customers) ----
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if
+        request.resource.data.keys().hasOnly(['items', 'total', 'delivery', 'name', 'phone', 'city', 'addr', 'uid', 'email', 'source', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['items', 'total', 'name', 'phone', 'city', 'addr', 'uid', 'status', 'createdAt'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 10
+        && request.resource.data.total is number
+        && request.resource.data.total > 0 && request.resource.data.total < 5000
+        && str(request.resource.data.name, 1, 80)
+        && str(request.resource.data.phone, 9, 20)
+        && str(request.resource.data.city, 1, 40)
+        && str(request.resource.data.addr, 3, 300)
+        && (request.resource.data.uid == null || (signedIn() && request.resource.data.uid == request.auth.uid))
+        && (!('email' in request.resource.data) || request.resource.data.email == null || str(request.resource.data.email, 3, 100))
+        && (!('source' in request.resource.data) || str(request.resource.data.source, 1, 40));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'history', 'note']);
+      allow delete: if isAdmin();
+    }
+
+    // ---- analytics counters ----
+    match /stats/{day} {
+      allow read: if isAdmin();
+      allow create: if day.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && newCounter(['v', 'c', 'o', 'pv_ear', 'pv_hand', 'pv_cover', 'pv_bundle']);
+      allow update: if plusOne(['v', 'c', 'o', 'pv_ear', 'pv_hand', 'pv_cover', 'pv_bundle']);
+      allow delete: if isAdmin();
+    }
+    match /sstats/{key} {
+      allow read: if isAdmin();
+      allow create: if key.matches('d-[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9_-]{1,30}') && newCounter(['v', 'o']);
+      allow update: if plusOne(['v', 'o']);
+      allow delete: if isAdmin();
+    }
+
+    // everything else: closed
+    match /{document=**} { allow read, write: if false; }
+  }
+}
