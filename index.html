@@ -4,174 +4,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keria — ზამთრის სითბო</title>
-<meta name="description" content="ყურსათბური ჩაფხუტისთვის, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. მიტანა თბილისში დღესვე.">
+<meta name="description" content="ყურსათბური ჩაფხუტისთვის, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. გადახდა მიღებისას.">
 <link rel="icon" href="logo.svg">
 <style>
-  :root{--navy:#0f2742;--ice:#eaf4ff;--fire:#ff5a1f;--amber:#ffb02e;--text:#1c2733;--muted:#5d6b7a}
+  :root{--navy:#0f2742;--navy2:#1d4a78;--ice:#eaf4ff;--fire:#ff5a1f;--amber:#ffb02e;--text:#1c2733;--muted:#5d6b7a;--line:#e3ebf3}
   *{box-sizing:border-box;margin:0}
-  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:auto;padding:0 20px}
-  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e6edf4;z-index:10}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  header img{height:42px}
-  nav a{margin-left:20px;text-decoration:none;font-weight:600}
-  .btn{display:inline-block;background:var(--fire);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
-  .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
-  .hero{background:linear-gradient(160deg,var(--navy),#1d4a78);color:#fff;padding:80px 0}
-  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;max-width:640px}
-  .hero p{margin:16px 0 28px;max-width:560px;color:#cfe8ff;font-size:18px}
-  .hero .btn.ghost{color:#fff;border-color:#fff;margin-left:10px}
-  section{padding:64px 0}
-  h2{font-size:30px;margin-bottom:24px;color:var(--navy)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .card{border:1px solid #e6edf4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-  .card .img{height:200px;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:72px}
-  .card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .card h3{font-size:19px;color:var(--navy)}
-  .card ul{padding-left:18px;color:var(--muted);font-size:14px;flex:1}
-  .price{font-size:26px;font-weight:800;color:var(--fire)}
-  .price small{font-size:14px;color:var(--muted);font-weight:600}
-  .bundle{background:var(--ice);border-radius:22px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-  .bundle s{color:var(--muted)}
-  .why{background:#fafcff}
-  .why .item{padding:20px;border-radius:16px;background:#fff;border:1px solid #e6edf4}
-  .why b{display:block;font-size:17px;color:var(--navy);margin:6px 0}
-  #cart{border:2px solid var(--navy);border-radius:18px;padding:22px;max-width:560px}
-  #cart label{display:block;font-weight:600;margin-top:12px}
-  #cart input,#cart select,#cart textarea{width:100%;padding:10px;border:1px solid #c9d6e3;border-radius:10px;font:inherit;margin-top:4px}
-  #lines div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e0e7ef}
-  #total{font-size:22px;font-weight:800;margin:12px 0}
-  details{border-bottom:1px solid #e6edf4;padding:14px 0}
-  summary{font-weight:700;cursor:pointer}
-  footer{background:var(--navy);color:#cfe8ff;padding:36px 0;font-size:14px}
-  .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:50px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px #0003}
-  @media(max-width:640px){nav{display:none}.hero .btn.ghost{margin:10px 0 0}}
+  .wrap{max-width:1120px;margin:auto;padding:0 20px}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+  header.solid{background:#ffffffee;backdrop-filter:blur(10px);box-shadow:0 2px 20px #0f274214}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  header img{height:44px;transition:filter .3s}
+  header:not(.solid) img{filter:brightness(0) invert(1)}
+  nav a{margin-left:22px;text-decoration:none;font-weight:600;color:#fff;position:relative;transition:color .3s}
+  header.solid nav a{color:var(--navy)}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--fire);transition:width .25s}
+  nav a:hover::after{width:100%}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--fire),var(--amber));color:#fff;border:0;border-radius:14px;padding:13px 24px;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px;font-family:inherit;box-shadow:0 8px 22px #ff5a1f40;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #ff5a1f59}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:#ffffff1a;box-shadow:none;border:1.5px solid #ffffff80;backdrop-filter:blur(6px)}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+  .hero .bg{position:absolute;inset:-10% 0 0;background:url(img/hero.jpg) center/cover;will-change:transform}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0f2742f2 25%,#0f274299 60%,#0f274233);z-index:1}
+  #snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .hero .wrap{position:relative;z-index:3}
+  .hero h1{font-size:clamp(34px,6vw,64px);line-height:1.08;max-width:680px}
+  .hero h1 span{background:linear-gradient(90deg,var(--fire),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:20px 0 32px;max-width:540px;color:#cfe8ff;font-size:19px}
+  .hero .stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+  .hero .stats b{display:block;font-size:30px;color:var(--amber)}
+  .hero .stats span{color:#cfe8ff;font-size:14px}
+  .scroll{position:absolute;bottom:26px;left:50%;z-index:3;width:26px;height:42px;border:2px solid #fff9;border-radius:14px;transform:translateX(-50%)}
+  .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+  .hero .in{opacity:0;transform:translateY(26px);animation:up .8s forwards}
+  .hero .in:nth-child(2){animation-delay:.15s}.hero .in:nth-child(3){animation-delay:.3s}.hero .in:nth-child(4){animation-delay:.45s}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  section{padding:90px 0}
+  .eyebrow{color:var(--fire);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+  h2{font-size:clamp(28px,4vw,40px);margin:6px 0 34px;color:var(--navy);line-height:1.15}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .15s;transform-style:preserve-3d}
+  .card:hover{box-shadow:0 24px 50px #0f274224}
+  .card .img{height:230px;overflow:hidden;position:relative}
+  .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .card:hover .img img{transform:scale(1.08)}
+  .tag{position:absolute;top:14px;left:14px;background:var(--fire);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px}
+  .card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{font-size:20px;color:var(--navy)}
+  .card ul{list-style:none;padding:0;color:var(--muted);font-size:14.5px;flex:1}
+  .card li{padding:3px 0 3px 24px;position:relative}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--fire);font-weight:800}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  .price{font-size:28px;font-weight:800;color:var(--navy)}
+  .price small{display:block;font-size:13px;color:var(--fire);font-weight:700}
+
+  /* bundle */
+  .bundle{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+  .bundle h2{color:#fff;margin-bottom:12px}
+  .bundle p{color:#cfe8ff}
+  .bundle .big{font-size:54px;font-weight:800;color:var(--amber);margin:14px 0}
+  .bundle .big s{font-size:24px;color:#9fb6cf;margin-left:10px}
+  .trio{display:flex;justify-content:center}
+  .trio img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid var(--navy);margin-left:-34px;box-shadow:0 10px 30px #0006;animation:float 5s ease-in-out infinite}
+  .trio img:nth-child(1){margin-left:0}.trio img:nth-child(2){animation-delay:-1.6s;transform:translateY(-10px)}.trio img:nth-child(3){animation-delay:-3.2s}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  .ribbon{position:absolute;top:22px;right:-44px;background:var(--fire);padding:6px 52px;transform:rotate(35deg);font-weight:800}
+
+  /* why */
+  .why{background:var(--ice)}
+  .feat{padding:28px;border-radius:20px;background:#fff;transition:transform .3s,box-shadow .3s}
+  .feat:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0f27421f}
+  .feat .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--fire),var(--amber));margin-bottom:14px}
+  .feat b{display:block;font-size:18px;color:var(--navy);margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:15px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+  .step{padding:24px;border-left:3px solid var(--fire);background:#fafcff;border-radius:0 16px 16px 0}
+  .step::before{counter-increment:s;content:"0" counter(s);font-size:34px;font-weight:800;color:#0f274226;display:block}
+  .step b{color:var(--navy)}
+
+  /* order */
+  .order{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .panel{border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 30px #0f27420f}
+  .panel h3{color:var(--navy);margin-bottom:14px}
+  .line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);animation:up .35s}
+  .line img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+  .line .n{flex:1;font-size:14.5px}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+  .qty button{border:0;background:none;width:30px;height:30px;font-size:18px;cursor:pointer;color:var(--navy)}
+  .qty span{min-width:22px;text-align:center;font-weight:700}
+  .empty{color:var(--muted);text-align:center;padding:24px 0}
+  #total{font-size:24px;font-weight:800;color:var(--navy);margin-top:14px;display:flex;justify-content:space-between}
+  .field{position:relative;margin-top:16px}
+  .field input,.field select,.field textarea{width:100%;padding:18px 14px 8px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;transition:border-color .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--fire)}
+  .field label{position:absolute;left:15px;top:14px;color:var(--muted);pointer-events:none;transition:all .2s}
+  .field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{top:4px;font-size:12px;color:var(--fire)}
+
+  /* faq */
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;color:var(--navy);font-size:17px}
+  .faq summary::after{content:"+";font-size:24px;color:var(--fire);transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);margin-top:10px;animation:up .3s}
+
+  footer{background:var(--navy);color:#9fb6cf;padding:40px 0;font-size:14px}
+  footer img{height:38px;filter:brightness(0) invert(1);margin-bottom:10px}
+
+  /* floating cart + toast */
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--amber));display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 26px #ff5a1f66;transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab .count{position:absolute;top:-4px;right:-4px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;border:2px solid #fff}
+  .bump{animation:bump .5s}
+  @keyframes bump{30%{transform:scale(1.25)}60%{transform:scale(.92)}}
+  .toast{position:fixed;left:50%;bottom:30px;z-index:40;background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;box-shadow:0 10px 30px #0005;transform:translate(-50%,120px);transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+  .toast.on{transform:translate(-50%,0)}
+  .flyer{position:fixed;z-index:50;width:60px;height:60px;border-radius:50%;object-fit:cover;pointer-events:none;transition:all .8s cubic-bezier(.5,-.3,.7,1)}
+
+  @media(max-width:820px){nav{display:none}.bundle,.order{grid-template-columns:1fr}.bundle{padding:32px}.trio img{width:110px;height:110px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header><div class="wrap">
+<header id="hdr"><div class="wrap">
   <a href="#"><img src="logo.svg" alt="Keria"></a>
-  <nav><a href="#products">პროდუქტები</a><a href="#bundle">ნაკრები</a><a href="#faq">კითხვები</a><a href="#order">შეკვეთა</a></nav>
+  <nav><a href="#products">პროდუქტები</a><a href="#bundle">ნაკრები</a><a href="#how">როგორ მუშაობს</a><a href="#faq">კითხვები</a><a href="#order">შეკვეთა</a></nav>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <h1>ზამთარი ცივია. შენ — არა.</h1>
-  <p>ყურსათბური ჩაფხუტის ქვეშ, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. მიტანა თბილისში დღესვე, გადახდა მიღებისას.</p>
-  <a class="btn" href="#products">ნახე პროდუქტები</a><a class="btn ghost" href="#bundle">ზამთრის ნაკრები −25%</a>
-</div></section>
+<section class="hero">
+  <div class="bg" id="heroBg"></div>
+  <canvas id="snow"></canvas>
+  <div class="wrap">
+    <h1 class="in">ზამთარი ცივია.<br><span>შენ — არა.</span></h1>
+    <p class="in">ყურსათბური ჩაფხუტის ქვეშ, დასატენი ხელის გამათბობელი და საქარე მინის თოვლის საფარი. გადაიხდი მხოლოდ მაშინ, როცა ხელში მიიღებ.</p>
+    <div class="in"><a class="btn" href="#products">ნახე პროდუქტები →</a> <a class="btn ghost" href="#bundle">ზამთრის ნაკრები −25%</a></div>
+    <div class="stats in">
+      <div><b data-count="3">0</b><span>შერჩეული პროდუქტი</span></div>
+      <div><b data-count="0" data-suffix=" ₾">0</b><span>წინასწარი გადახდა</span></div>
+      <div><b data-count="99" data-suffix=" ₾">0</b><span>სრული ნაკრები</span></div>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</section>
 
 <section id="products"><div class="wrap">
-  <h2>პროდუქტები</h2>
+  <div class="eyebrow reveal">კოლექცია</div>
+  <h2 class="reveal">სამი რამ, რაც ზამთარს ცვლის</h2>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="bundle"><div class="wrap">
-  <div class="bundle">
+<section id="bundle" style="padding-top:0"><div class="wrap">
+  <div class="bundle reveal">
+    <div class="ribbon">−25%</div>
     <div>
-      <h2 style="margin-bottom:8px">ზამთრის ნაკრები</h2>
-      <p>სამივე პროდუქტი ერთად — სათხილამუროდ, სამსახურისთვის ან საჩუქრად.</p>
-      <p class="price">99 ₾ <s id="bundleOld"></s></p>
+      <div class="eyebrow">საუკეთესო შეთავაზება</div>
+      <h2>ზამთრის ნაკრები</h2>
+      <p>სამივე პროდუქტი ერთად — სათხილამუროდ, სამსახურისთვის ან საჩუქრად ახლობლისთვის. მიტანა უფასოა.</p>
+      <div class="big">99 ₾<s id="bundleOld"></s></div>
+      <button class="btn" onclick="add('bundle',this)">ნაკრების დამატება</button>
     </div>
-    <button class="btn" onclick="add('bundle')">კალათაში დამატება</button>
+    <div class="trio"><img src="img/ear.jpg" alt=""><img src="img/hand.jpg" alt=""><img src="img/cover.jpg" alt=""></div>
   </div>
 </div></section>
 
 <section class="why"><div class="wrap">
-  <h2>რატომ Keria?</h2>
+  <div class="eyebrow reveal">რატომ Keria</div>
+  <h2 class="reveal">ყიდვა უსაფრთხოდ, ქართულად</h2>
   <div class="grid">
-    <div class="item">🚚<b>მიტანა დღესვე</b>თბილისში 24 საათში, რეგიონებში 1–3 დღეში.</div>
-    <div class="item">💵<b>გადახდა მიღებისას</b>ნაღდით ან ბარათით, კურიერთან.</div>
-    <div class="item">↩️<b>14 დღიანი დაბრუნება</b>არ მოგეწონა? დაგიბრუნებთ თანხას.</div>
-    <div class="item">💬<b>ქართულად, WhatsApp-ით</b>გვიპასუხებთ წუთებში.</div>
+    <div class="feat reveal"><div class="ic">💵</div><b>გადახდა მიღებისას</b><p>არანაირი წინასწარი გადახდა. იხდი კურიერთან — ნაღდით ან ბარათით.</p></div>
+    <div class="feat reveal"><div class="ic">🔍</div><b>შემოწმებული ხარისხი</b><p>ყველა ნივთს გაგზავნამდე ვამოწმებთ, ასე რომ წუნდებული არ მოგივა.</p></div>
+    <div class="feat reveal"><div class="ic">📦</div><b>სტატუსი ყოველ ეტაპზე</b><p>WhatsApp-ით გაცნობებთ, როდის გაიგზავნა და როდის მოვა შენი შეკვეთა.</p></div>
+    <div class="feat reveal"><div class="ic">💬</div><b>ცოცხალი მხარდაჭერა</b><p>კითხვა გაქვს? მოგვწერე WhatsApp-ზე — გიპასუხებთ ქართულად.</p></div>
   </div>
 </div></section>
 
-<section id="order"><div class="wrap">
-  <h2>შეკვეთა</h2>
-  <div id="cart">
-    <div id="lines"><p style="color:var(--muted)">კალათა ცარიელია.</p></div>
-    <div id="total"></div>
-    <label>სახელი<input id="name" autocomplete="name"></label>
-    <label>ტელეფონი<input id="phone" type="tel" placeholder="5XX XX XX XX" autocomplete="tel"></label>
-    <label>ქალაქი<select id="city"><option>თბილისი</option><option>ბათუმი</option><option>ქუთაისი</option><option>რუსთავი</option><option>სხვა</option></select></label>
-    <label>მისამართი<textarea id="addr" rows="2"></textarea></label>
-    <p style="margin-top:16px"><button class="btn" onclick="checkout()">შეკვეთა WhatsApp-ით</button></p>
+<section id="how"><div class="wrap">
+  <div class="eyebrow reveal">როგორ მუშაობს</div>
+  <h2 class="reveal">შეკვეთა 4 ნაბიჯში</h2>
+  <div class="steps">
+    <div class="step reveal"><b>აირჩიე</b><p>დაამატე პროდუქტები კალათაში.</p></div>
+    <div class="step reveal"><b>შეუკვეთე</b><p>შეავსე მისამართი და გამოგვიგზავნე WhatsApp-ით.</p></div>
+    <div class="step reveal"><b>დაელოდე</b><p>მიტანა 10–14 დღეში. ყოველ ეტაპზე გაცნობებთ.</p></div>
+    <div class="step reveal"><b>გადაიხადე</b><p>მხოლოდ მაშინ, როცა ამანათს ხელში მიიღებ.</p></div>
   </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <h2>ხშირი კითხვები</h2>
-  <details><summary>ყურსათბური ჩაფხუტის ქვეშ ეტევა?</summary><p>კი, თხელი და ელასტიურია — სათხილამურო, მოტო და ველო ჩაფხუტებთან.</p></details>
-  <details><summary>რამდენ ხანს ათბობს ხელის გამათბობელი?</summary><p>ერთი დატენვით 6–10 საათი (რეჟიმის მიხედვით). ტელეფონსაც დატენის.</p></details>
-  <details><summary>თოვლის საფარი ყველა მანქანას ერგება?</summary><p>უნივერსალური ზომაა სედანებისა და ჯიპებისთვის, მაგნიტებით და კარებში ჩასამაგრებელი ფრთებით.</p></details>
-  <details><summary>რა ღირს მიტანა?</summary><p>თბილისში 5 ₾, რეგიონებში 8–10 ₾. ნაკრებზე მიტანა უფასოა.</p></details>
+<section id="order" style="background:#fafcff"><div class="wrap">
+  <div class="eyebrow reveal">შეკვეთა</div>
+  <h2 class="reveal">შენი კალათა</h2>
+  <div class="order">
+    <div class="panel reveal">
+      <h3>პროდუქტები</h3>
+      <div id="lines"></div>
+      <div id="total"></div>
+    </div>
+    <div class="panel reveal">
+      <h3>მიტანის მონაცემები</h3>
+      <div class="field"><input id="name" placeholder=" " autocomplete="name"><label>სახელი</label></div>
+      <div class="field"><input id="phone" type="tel" placeholder=" " autocomplete="tel"><label>ტელეფონი (5XX XX XX XX)</label></div>
+      <div class="field"><select id="city"><option>თბილისი</option><option>ბათუმი</option><option>ქუთაისი</option><option>რუსთავი</option><option>სხვა</option></select><label>ქალაქი</label></div>
+      <div class="field"><textarea id="addr" rows="2" placeholder=" "></textarea><label>მისამართი</label></div>
+      <p style="margin-top:20px"><button class="btn" style="width:100%;justify-content:center" onclick="checkout()">შეკვეთა WhatsApp-ით 💬</button></p>
+      <p style="color:var(--muted);font-size:13px;margin-top:10px;text-align:center">გადახდა მიღებისას · მიტანა 10–14 დღეში</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap" style="max-width:820px">
+  <div class="eyebrow reveal">კითხვები</div>
+  <h2 class="reveal">ხშირად გვეკითხებიან</h2>
+  <div class="reveal">
+    <details><summary>რამდენ ხანში მომივა შეკვეთა?</summary><p>10–14 დღეში. შეკვეთის გაგზავნისა და ჩამოსვლის დროს WhatsApp-ით გაცნობებთ.</p></details>
+    <details><summary>როდის ვიხდი?</summary><p>მხოლოდ მიღებისას, კურიერთან — ნაღდით ან ბარათით. წინასწარ არაფერს იხდი.</p></details>
+    <details><summary>ყურსათბური ჩაფხუტის ქვეშ ეტევა?</summary><p>კი, თხელი და ელასტიურია — სათხილამურო, მოტო და ველო ჩაფხუტებთან.</p></details>
+    <details><summary>რამდენ ხანს ათბობს ხელის გამათბობელი?</summary><p>ერთი დატენვით რამდენიმე საათი, რეჟიმის მიხედვით. ტელეფონსაც დატენის.</p></details>
+    <details><summary>თოვლის საფარი ყველა მანქანას ერგება?</summary><p>უნივერსალური ზომაა სედანებისა და ჯიპებისთვის, მაგნიტებით და კარებში ჩასამაგრებელი ფრთებით.</p></details>
+    <details><summary>რა ღირს მიტანა?</summary><p>თბილისში 5 ₾, რეგიონებში 8–10 ₾. ნაკრებზე მიტანა უფასოა.</p></details>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>© <span id="yr"></span> Keria — ზამთრის სითბო · ტელ: <span class="phone"></span></p>
+  <img src="logo.svg" alt="Keria">
+  <p>© <span id="yr"></span> Keria — ზამთრის სითბო · <span class="phone"></span> · ფოტოები: Pexels</p>
 </div></footer>
 
-<a class="wa" id="waFloat" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="fab" href="#order" id="fab" aria-label="კალათა">🛒<span class="count" id="count">0</span></a>
+<div class="toast" id="toast"></div>
 
 <script>
 // ===== CONFIG: edit these =====
 const WHATSAPP = '995500000000';          // TODO: real number, digits only
 const PRODUCTS = [
-  {id:'ear',   emoji:'🎧', name:'ყურსათბური ჩაფხუტის ქვეშ', price:22, note:'2 ცალი — 39 ₾',
-   points:['თხელი, ეტევა ჩაფხუტის ქვეშ','ფლისის შიგთავსი, ქარგამძლე','თხილამური, სნოუბორდი, მოტო, კურიერი']},
-  {id:'hand',  emoji:'🔥', name:'დასატენი ხელის გამათბობელი + პაუერბანკი', price:65, note:'',
-   points:['3 რეჟიმი, 45–55°C','6–10 სთ ერთი დატენვით','ტელეფონს დატენის შუქის გათიშვისას']},
-  {id:'cover', emoji:'🚗', name:'საქარე მინის თოვლის საფარი', price:45, note:'',
+  {id:'ear',   img:'img/ear.jpg',   tag:'ჰიტი', name:'ყურსათბური ჩაფხუტის ქვეშ', price:22, note:'2 ცალი — 39 ₾',
+   points:['თხელი, ეტევა ჩაფხუტის ქვეშ','ფლისის შიგთავსი, ქარგამძლე','თხილამური, სნოუბორდი, მოტო']},
+  {id:'hand',  img:'img/hand.jpg',  tag:'ახალი', name:'დასატენი ხელის გამათბობელი + პაუერბანკი', price:65, note:'',
+   points:['რამდენიმე სითბოს რეჟიმი','USB დატენვა','ტელეფონს დატენის შუქის გათიშვისას']},
+  {id:'cover', img:'img/cover.jpg', tag:'მანქანისთვის', name:'საქარე მინის თოვლის საფარი', price:45, note:'',
    points:['აღარ გაფხეკ ყინულს დილით','მაგნიტები + კარში ჩასამაგრებელი','სარკეების საფარებით']},
 ];
-const BUNDLE = {id:'bundle', name:'ზამთრის ნაკრები (3 პროდუქტი)', price:99};
+const BUNDLE = {id:'bundle', img:'img/hero.jpg', name:'ზამთრის ნაკრები (3 პროდუქტი)', price:99};
 // ==============================
 
-const cart = {};
-const all = [...PRODUCTS, BUNDLE];
-const find = id => all.find(p => p.id === id);
-const fmt = n => n + ' ₾';
+const $ = id => document.getElementById(id);
+const all = [...PRODUCTS, BUNDLE], find = id => all.find(p => p.id === id), fmt = n => n + ' ₾';
+const cart = JSON.parse(localStorage.getItem('keria_cart') || '{}');
 
-document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
-  <div class="card">
-    <div class="img">${p.emoji}</div><!-- TODO: <img src="img/${p.id}.jpg"> -->
+$('grid').innerHTML = PRODUCTS.map(p => `
+  <div class="card reveal">
+    <div class="img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span></div>
     <div class="body">
       <h3>${p.name}</h3>
       <ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="price">${fmt(p.price)} ${p.note ? `<small>${p.note}</small>` : ''}</div>
-      <button class="btn" onclick="add('${p.id}')">კალათაში</button>
+      <div class="row"><div class="price">${fmt(p.price)}${p.note ? `<small>${p.note}</small>` : ''}</div>
+      <button class="btn" onclick="add('${p.id}',this)">კალათაში +</button></div>
     </div>
   </div>`).join('');
-document.getElementById('bundleOld').textContent = fmt(PRODUCTS.reduce((s, p) => s + p.price, 0));
-document.getElementById('yr').textContent = new Date().getFullYear();
+$('bundleOld').textContent = fmt(PRODUCTS.reduce((s, p) => s + p.price, 0));
+$('yr').textContent = new Date().getFullYear();
 document.querySelector('.phone').textContent = '+' + WHATSAPP;
-document.getElementById('waFloat').href = 'https://wa.me/' + WHATSAPP;
 
-function lineTotal(id, q) {
-  if (id === 'ear') return Math.floor(q / 2) * 39 + (q % 2) * 22; // 2 for 39
-  return find(id).price * q;
-}
-function add(id) { cart[id] = (cart[id] || 0) + 1; render(); location.hash = 'order'; }
-function setQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; render(); }
+// ---- cart ----
+function lineTotal(id, q) { return id === 'ear' ? Math.floor(q / 2) * 39 + (q % 2) * 22 : find(id).price * q; }
 function total() { return Object.entries(cart).reduce((s, [id, q]) => s + lineTotal(id, q), 0); }
+function save() { localStorage.setItem('keria_cart', JSON.stringify(cart)); render(); }
+function add(id, btn) {
+  cart[id] = (cart[id] || 0) + 1; save();
+  fly(find(id).img, btn); toast('✓ დაემატა: ' + find(id).name);
+}
+function setQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; save(); }
 function render() {
-  const ids = Object.keys(cart), el = document.getElementById('lines');
-  el.innerHTML = ids.length ? ids.map(id => `<div><span>${find(id).name} × ${cart[id]}</span>
-    <span><button onclick="setQty('${id}',-1)">−</button> <button onclick="setQty('${id}',1)">+</button> ${fmt(lineTotal(id, cart[id]))}</span></div>`).join('')
-    : '<p style="color:var(--muted)">კალათა ცარიელია.</p>';
-  document.getElementById('total').textContent = ids.length ? 'სულ: ' + fmt(total()) + (cart.bundle ? ' · მიტანა უფასოა' : '') : '';
+  const ids = Object.keys(cart);
+  $('lines').innerHTML = ids.length ? ids.map(id => `<div class="line"><img src="${find(id).img}" alt="">
+      <div class="n">${find(id).name}<br><b>${fmt(lineTotal(id, cart[id]))}</b></div>
+      <div class="qty"><button onclick="setQty('${id}',-1)">−</button><span>${cart[id]}</span><button onclick="setQty('${id}',1)">+</button></div></div>`).join('')
+    : '<div class="empty">❄️ კალათა ჯერ ცარიელია</div>';
+  $('total').innerHTML = ids.length ? `<span>სულ</span><span>${fmt(total())}</span>` : '';
+  const n = Object.values(cart).reduce((a, b) => a + b, 0), c = $('count');
+  c.textContent = n; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
 }
 function checkout() {
-  const v = id => document.getElementById(id).value.trim();
-  if (!Object.keys(cart).length) return alert('კალათა ცარიელია');
-  if (!v('name') || !v('phone') || !v('addr')) return alert('შეავსეთ სახელი, ტელეფონი და მისამართი');
+  const v = id => $(id).value.trim();
+  if (!Object.keys(cart).length) return toast('კალათა ცარიელია');
+  if (!v('name') || !v('phone') || !v('addr')) return toast('შეავსეთ სახელი, ტელეფონი და მისამართი');
   const msg = ['ახალი შეკვეთა — Keria',
     ...Object.entries(cart).map(([id, q]) => `• ${find(id).name} × ${q} = ${fmt(lineTotal(id, q))}`),
     'სულ: ' + fmt(total()), '', 'სახელი: ' + v('name'), 'ტელ: ' + v('phone'), 'ქალაქი: ' + v('city'), 'მისამართი: ' + v('addr')].join('\n');
   window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
 }
+render();
+
+// ---- effects ----
+let tt;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+function fly(src, btn) {
+  if (!btn) return;
+  const a = btn.getBoundingClientRect(), b = $('fab').getBoundingClientRect(), f = document.createElement('img');
+  f.src = src; f.className = 'flyer'; f.style.left = a.left + a.width / 2 - 30 + 'px'; f.style.top = a.top - 30 + 'px';
+  document.body.appendChild(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.left = b.left + 1 + 'px'; f.style.top = b.top + 1 + 'px'; f.style.transform = 'scale(.3)'; f.style.opacity = '.4'; }));
+  setTimeout(() => f.remove(), 850);
+}
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+// header + parallax
+addEventListener('scroll', () => {
+  $('hdr').classList.toggle('solid', scrollY > 40);
+  if (scrollY < innerHeight) $('heroBg').style.transform = `translateY(${scrollY * .3}px)`;
+}, {passive: true});
+// 3D tilt on cards
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`; });
+  c.addEventListener('mouseleave', () => c.style.transform = '');
+});
+// count-up stats
+document.querySelectorAll('[data-count]').forEach(el => {
+  const to = +el.dataset.count, suf = el.dataset.suffix || ''; let n = 0;
+  const step = () => { n = Math.min(to, n + Math.max(1, Math.ceil(to / 40))); el.textContent = n + suf; if (n < to) requestAnimationFrame(step); };
+  setTimeout(step, 700); if (!to) el.textContent = '0' + suf;
+});
+// snowfall
+(() => {
+  const cv = $('snow'), cx = cv.getContext('2d'); let w, h, flakes;
+  const size = () => { w = cv.width = cv.offsetWidth; h = cv.height = cv.offsetHeight;
+    flakes = Array.from({length: Math.min(140, w / 8)}, () => ({x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.6 + .6, s: Math.random() * .8 + .3, d: Math.random() * 6})); };
+  size(); addEventListener('resize', size);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (function tick(t) {
+    cx.clearRect(0, 0, w, h); cx.fillStyle = '#ffffffcc'; cx.beginPath();
+    for (const f of flakes) { f.y += f.s; f.x += Math.sin(t / 1500 + f.d) * .4; if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      cx.moveTo(f.x, f.y); cx.arc(f.x, f.y, f.r, 0, 7); }
+    cx.fill(); requestAnimationFrame(tick);
+  })(0);
+})();
 </script>
 </body>
 </html>
