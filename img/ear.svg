@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs><radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e8fa"/></radialGradient>
+<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb02e"/></linearGradient>
+<linearGradient id="hel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a78"/><stop offset="1" stop-color="#0f2742"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<ellipse cx="400" cy="540" rx="210" ry="22" fill="#0f27421a"/>
+<!-- head -->
+<path d="M290 300 Q290 175 400 170 Q510 175 510 300 L510 360 Q505 470 400 500 Q295 470 290 360 Z" fill="#f2d3bd"/>
+<path d="M330 500 Q400 520 470 500 L480 540 L320 540 Z" fill="#0f2742"/>
+<!-- band over ears -->
+<path d="M268 300 Q400 280 532 300 L532 372 Q400 352 268 372 Z" fill="url(#band)"/>
+<ellipse cx="272" cy="338" rx="24" ry="46" fill="#ff5a1f"/><ellipse cx="528" cy="338" rx="24" ry="46" fill="#ffb02e"/>
+<path d="M280 314 Q400 296 520 314" stroke="#fff8" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+<path d="M280 356 Q400 338 520 356" stroke="#fff8" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+<!-- helmet -->
+<path d="M250 300 Q250 120 400 112 Q550 120 550 300 Q470 282 400 282 Q330 282 250 300 Z" fill="url(#hel)"/>
+<path d="M300 190 Q400 140 500 190" stroke="#cfe8ff55" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="322" y="250" width="156" height="30" rx="15" fill="#cfe8ff" opacity=".9"/>
+<!-- face -->
+<circle cx="360" cy="400" r="7" fill="#0f2742"/><circle cx="440" cy="400" r="7" fill="#0f2742"/>
+<path d="M375 450 Q400 465 425 450" stroke="#0f2742" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- callout -->
+<path d="M560 338 L640 300" stroke="#0f2742" stroke-width="3"/><circle cx="560" cy="338" r="6" fill="#0f2742"/>
+<text x="648" y="296" font-family="Segoe UI,Arial" font-size="26" font-weight="700" fill="#0f2742">2 მმ</text>
+<text x="648" y="326" font-family="Segoe UI,Arial" font-size="18" fill="#5d6b7a">თხელი ფლისი</text>
+<g fill="#ffffff" opacity=".9"><circle cx="110" cy="120" r="6"/><circle cx="170" cy="220" r="4"/><circle cx="690" cy="140" r="5"/><circle cx="120" cy="420" r="4"/><circle cx="700" cy="460" r="6"/></g>
+</svg>
