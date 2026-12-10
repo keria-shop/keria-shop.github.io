@@ -7,13 +7,13 @@ window.KERIA = {
   // Firebase console → Project settings → Your apps → Web app → config
   // Leave apiKey empty and the shop still works (WhatsApp only, no accounts/analytics).
   FIREBASE: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: '',
-    measurementId: ''                      // Google Analytics (optional), starts with G-
+    apiKey: 'AIzaSyBGcOyuudVWXQ8SyAl0unv-oklLGHh0DAQ',
+    authDomain: 'keria-4f42c.firebaseapp.com',
+    projectId: 'keria-4f42c',
+    storageBucket: 'keria-4f42c.firebasestorage.app',
+    messagingSenderId: '910364111979',
+    appId: '1:910364111979:web:9adb7d3a7fbf849b21ed2e',
+    measurementId: 'G-N8LS3650S2'                      // Google Analytics (optional), starts with G-
   },
 
   META_PIXEL_ID: '',                       // Facebook/Instagram ads (optional), digits
