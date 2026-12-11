@@ -114,7 +114,7 @@ async function overview() {
   const fromTs = new Date(dates[0] + 'T00:00:00');
   const ords = orders.filter(o => o.createdAt && o.createdAt.toDate() >= fromTs);
   const live = ords.filter(o => o.status !== 'cancelled');
-  const revenue = live.reduce((a, o) => a + (o.total || 0), 0);
+  const revenue = Math.round(live.reduce((a, o) => a + (o.total || 0), 0) * 100) / 100;
   const v = sum('v'), pv = ['ear', 'hand', 'cover', 'bundle'].reduce((a, k) => a + sum('pv_' + k), 0), c = sum('c'), o = ords.length;
   const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
   const perDay = dates.map(d => ({ d, v: S[d]?.v || 0, o: ords.filter(x => today(x.createdAt.toDate()) === d).length }));
@@ -137,9 +137,9 @@ async function overview() {
       <div class="legend"><span><b style="background:var(--fire)"></b>ვიზიტები</span><span><b style="background:var(--navy2)"></b>შეკვეთები</span></div></div>
     <div class="box funnel"><h3>ძაბრი</h3>${fun.map(([n, x]) => `<div><span>${n}</span><i style="width:${Math.max(.5, x / fmax * 70)}%"></i><b>${x}</b></div>`).join('')}</div>
     <div class="box"><h3>წყაროები (რეკლამა)</h3><table><tr><th>წყარო</th><th>ვიზიტი</th><th>შეკვეთა</th><th>კონვერსია</th><th>შემოსავალი</th></tr>
-      ${Object.entries(src).sort((a, b) => b[1].v - a[1].v).map(([k, x]) => `<tr><td>${esc(k)}</td><td>${x.v}</td><td>${x.o}</td><td>${pct(x.o, x.v)}</td><td>${x.rev || 0} ₾</td></tr>`).join('') || '<tr><td colspan="5">მონაცემი ჯერ არ არის</td></tr>'}</table></div>
+      ${Object.entries(src).sort((a, b) => b[1].v - a[1].v).map(([k, x]) => `<tr><td>${esc(k)}</td><td>${x.v}</td><td>${x.o}</td><td>${pct(x.o, x.v)}</td><td>${Math.round((x.rev || 0) * 100) / 100} ₾</td></tr>`).join('') || '<tr><td colspan="5">მონაცემი ჯერ არ არის</td></tr>'}</table></div>
     <div class="box"><h3>პროდუქტები</h3><table><tr><th>პროდუქტი</th><th>ნახვა</th><th>გაყიდული</th><th>შემოსავალი</th></tr>
-      ${ALL.map(p => `<tr><td>${p.name}</td><td>${sum('pv_' + p.id)}</td><td>${prod[p.id]?.q || 0}</td><td>${prod[p.id]?.s || 0} ₾</td></tr>`).join('')}</table></div>`;
+      ${ALL.map(p => `<tr><td>${p.name}</td><td>${sum('pv_' + p.id)}</td><td>${prod[p.id]?.q || 0}</td><td>${Math.round((prod[p.id]?.s || 0) * 100) / 100} ₾</td></tr>`).join('')}</table></div>`;
 }
 
 // ---------------- orders ----------------

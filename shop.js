@@ -2,7 +2,8 @@ import { init, enabled, bump, bumpSrc, source, pixel, errText } from './fb.js';
 
 const C = window.KERIA, $ = id => document.getElementById(id);
 const ALL = [...C.PRODUCTS, C.BUNDLE], find = id => ALL.find(p => p.id === id);
-const fmt = n => n + ' ₾';
+const r2 = n => Math.round(n * 100) / 100;
+const fmt = n => r2(n) + ' ₾';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const STATUS = { new: 'ახალი', confirmed: 'დადასტურებული', shipped: 'გზაშია', delivered: 'ჩაბარებული', cancelled: 'გაუქმებული' };
 const SRC = source();
@@ -26,7 +27,7 @@ $('yr').textContent = new Date().getFullYear();
 const wa = 'https://wa.me/' + C.WHATSAPP;
 $('waFab').href = $('footWa').href = wa;
 $('footPhone').textContent = '+' + C.WHATSAPP.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
-const mqItems = ['💵 გადახდა <b>მიღებისას</b>', '❄️ ზამთრის ნაკრები <b>−25%</b>', '🔍 <b>შემოწმებული</b> ხარისხი', '🚚 მიტანა <b>მთელ საქართველოში</b>', '💬 მხარდაჭერა <b>WhatsApp-ით</b>'];
+const mqItems = ['💵 გადახდა <b>მიღებისას</b>', '❄️ ზამთრის ნაკრები <b>−15%</b>', '🔍 <b>შემოწმებული</b> ხარისხი', '🚚 მიტანა <b>მთელ საქართველოში</b>', '💬 მხარდაჭერა <b>WhatsApp-ით</b>'];
 $('mq').innerHTML = [...mqItems, ...mqItems].map(x => `<span>${x}</span>`).join('');
 $('mq').parentElement.innerHTML += $('mq').outerHTML.replace('id="mq"', '');
 
@@ -34,7 +35,7 @@ $('mq').parentElement.innerHTML += $('mq').outerHTML.replace('id="mq"', '');
 const cart = (() => { try { return JSON.parse(localStorage.getItem('keria_cart')) || {}; } catch { return {}; } })();
 for (const id in cart) if (!find(id)) delete cart[id];
 const lineTotal = (id, q) => id === 'ear' ? Math.floor(q / 2) * C.EAR_PAIR_PRICE + (q % 2) * find('ear').price : find(id).price * q;
-const subtotal = () => Object.entries(cart).reduce((s, [id, q]) => s + lineTotal(id, q), 0);
+const subtotal = () => r2(Object.entries(cart).reduce((s, [id, q]) => s + lineTotal(id, q), 0));
 const delivery = () => !Object.keys(cart).length || cart.bundle ? 0 : (C.DELIVERY[$('city').value] ?? 10);
 const save = () => { localStorage.setItem('keria_cart', JSON.stringify(cart)); render(); };
 
@@ -128,8 +129,8 @@ $('orderForm').addEventListener('submit', async e => {
   Object.entries(bad).forEach(([k, b]) => $(k).parentElement.classList.toggle('bad', b));
   if (bad.name || bad.phone || bad.addr) return toast(bad.phone ? 'ტელეფონი: 9 ციფრი, იწყება 5-ით' : 'შეავსეთ სახელი და მისამართი');
   const btn = $('orderBtn'); btn.disabled = true; btn.innerHTML = '<i class="spin"></i> იგზავნება...';
-  const items = Object.entries(cart).map(([id, q]) => ({ id, q, sum: lineTotal(id, q) }));
-  const total = subtotal() + delivery();
+  const items = Object.entries(cart).map(([id, q]) => ({ id, q, sum: r2(lineTotal(id, q)) }));
+  const total = r2(subtotal() + delivery());
   let oid = '';
   if (F) {
     try {
