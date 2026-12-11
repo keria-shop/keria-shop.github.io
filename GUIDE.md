@@ -1,6 +1,6 @@
 # Keria: launch guide
 
-Site: https://spicyweeb0.github.io/keria/ · Admin: https://spicyweeb0.github.io/keria/admin.html
+Site: https://keria-shop.github.io/ · Admin: https://keria-shop.github.io/admin.html
 
 Until step 2 is done the shop already works with WhatsApp checkout only. Accounts, saved orders and analytics switch on as soon as `config.js` has the Firebase keys.
 
@@ -16,7 +16,7 @@ Until step 2 is done the shop already works with WhatsApp checkout only. Account
 3. Copy the `firebaseConfig` values into `config.js` → `FIREBASE` (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId, measurementId).
    - These keys are meant to be public. Security comes from the rules in step 4.
 4. **Build → Authentication → Get started → Email/Password → Enable → Save.**
-5. **Authentication → Settings → Authorized domains → Add domain:** `spicyweeb0.github.io`
+5. **Authentication → Settings → Authorized domains → Add domain:** `keria-shop.github.io`
 6. Optional: **Authentication → Templates** → set the template language to Georgian for the verification and password-reset emails.
 
 ## 3. Firestore database
@@ -64,7 +64,7 @@ What the rules allow:
 2. **Events Manager → Connect data source → Web → Meta Pixel** → name it "Keria" → copy the Pixel ID → put it in `config.js` → `META_PIXEL_ID` → push.
 3. Events Manager → **Test events** → open the site → you should see PageView/ViewContent/AddToCart.
 4. Use links with UTM tags in **every** ad so the admin Sources table works:
-   - Facebook: `https://spicyweeb0.github.io/keria/?utm_source=facebook&utm_campaign=ear`
+   - Facebook: `https://keria-shop.github.io/?utm_source=facebook&utm_campaign=ear`
    - Instagram: `...?utm_source=instagram&utm_campaign=bundle`
    - TikTok: `...?utm_source=tiktok` · Google: `...?utm_source=google`
 5. **Ads Manager → Create → Sales** (or **Traffic** for the very first days, while the Pixel has no purchases yet).
